@@ -10,4 +10,5 @@ public class LuoChatApplication {
         SpringApplication.run(LuoChatApplication.class, args);
     }
 
+
 }

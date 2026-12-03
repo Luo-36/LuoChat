@@ -10,3 +10,9 @@ spring:
     redis:
       host: localhost
       port: 6379
+
+#签名密钥和过期时间
+jwt:
+  # HS256要求密钥至少要32位
+  secret: "chatroom-super-secret-key-change-me-please-1234567890"   #正式使用密钥要设复杂一些
+  expiration: 86400000    #过期时间，单位是毫秒

@@ -1,0 +1,5 @@
+config	测试用
+dto	数据传递对象
+entity	连接数据库的实体
+mapper 接口，通过MP获得CRUD方法
+service	业务函数

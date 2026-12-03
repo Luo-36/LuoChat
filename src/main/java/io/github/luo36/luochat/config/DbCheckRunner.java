@@ -17,11 +17,11 @@ public class DbCheckRunner implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) throws Exception {
-        try (Connection conn = dataSource.getConnection()) {
-            System.out.println("OK");
-            System.out.println("数据库："+conn.getMetaData().getDatabaseProductName());
-            System.out.println("版本："+conn.getMetaData().getDatabaseProductVersion());
-            System.out.println("Url："+conn.getMetaData().getURL());
-        }
+//        try (Connection conn = dataSource.getConnection()) {
+//            System.out.println("OK");
+//            System.out.println("数据库："+conn.getMetaData().getDatabaseProductName());
+//            System.out.println("版本："+conn.getMetaData().getDatabaseProductVersion());
+//            System.out.println("Url："+conn.getMetaData().getURL());
+//        }
     }
 }
