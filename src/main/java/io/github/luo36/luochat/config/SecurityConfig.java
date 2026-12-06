@@ -22,7 +22,7 @@ public class SecurityConfig {
 
     // @Bean 是 Spring 框架中一个方法级别的注解。它的作用是告诉 Spring 容器：请执行这个方法，并将该方法返回的对象注册为一个由 Spring IoC 容器管理的 Bean。
 
-    //配置一条 Spring Security 的安全过滤链
+    // 配置一条 Spring Security 的安全过滤链
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {    // HttpSecurity http：Spring 给我们的配置构造器，用来拼装安全规则。
         http
@@ -32,6 +32,7 @@ public class SecurityConfig {
                         sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/auth/**").permitAll()    // 如果路径匹配则放行
+                        .requestMatchers("/ws/**","/ws","/ws-test.html").permitAll()    // 放行WS和测试页
                         .anyRequest().authenticated()   // 其他所有请求都必须“已认证才能进”
                 )
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class);  // 把jwt过滤添加到用户密码过滤器之前

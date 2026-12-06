@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>ws test</title>
+</head>
+<body>
+    <h3>STOMP over WebSocket test</h3>
+    <button onclick="connect()">连接</button>
+    <input id="msg" placeholder="Enter...">
+    <button onclick="send()">send</button>
+    <pre id="log" style="background:#111;color:#0f0;padding:10px;height:300px;overflow:auto"></pre>
+    <script>
+        let ws;
+        const log = s => document.getElementById("log").textContent += s + "\n";
+        function connect() {
+            ws = new WebSocket("ws://localhost:8080/ws");
+            ws.onopen = () => {
+                log("[open] CONNECT");
+                ws.send("CONNECT\naccept-version:1.2\nhost:localhost\n\n\0");
+            }
+            ws.onmessage = e => {
+                log("[recv] " + e.data.replace(/\n/g, "\\n"));
+                if(e.data.startsWith("CONNECTED")) {
+                    ws.send("SUBSCRIBE\nid:sub-0\ndestination:/topic/hello\n\n\0");
+                    log("[sub] /topic/hello");
+                }
+            };
+            ws.onerror = e => log("[error]" + e);
+            ws.onclose = () => log("[close]");
+        }
+
+        function send() {
+            const  msg = document.getElementById('msg').value;
+            ws.send('SEND\ndestination:/app/hello\ncontent-type:text/plain\n\n' + msg + '\0');
+            log("[send]" + msg);
+        }
+
+    </script>
+</body>
+</html>
