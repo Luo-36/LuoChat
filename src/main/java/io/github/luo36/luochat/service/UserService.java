@@ -3,6 +3,7 @@ package io.github.luo36.luochat.service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import io.github.luo36.luochat.entity.User;
+import io.github.luo36.luochat.exception.BusinessException;
 import io.github.luo36.luochat.mapper.UserMapper;
 import io.github.luo36.luochat.util.JwtUtil;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -30,7 +31,7 @@ public class UserService {
                 // 等价SQL:SELECT count(username) FROM users WHERE username = username（传入的用户名）;
                 new LambdaQueryWrapper<User>().eq(User::getUsername, username));
         if (count != null && count > 0) {   //
-            throw new RuntimeException("用户名已存在！");
+            throw new BusinessException("用户名已存在！");
         }
 
         // 这些set方法由lombok提供，用以建立这个User对象
@@ -49,7 +50,7 @@ public class UserService {
                 new LambdaQueryWrapper<User>().eq(User::getUsername, username));    // 用传进来的用户名查询一条记录
         if (user==null || !passwordEncoder.matches(password, user.getPassword())) { // 明文密码和密文密码比较
             // 用户不存在或密码错误
-            throw new RuntimeException("用户名或密码错误");
+            throw new BusinessException("用户名或密码错误");
         }
         return jwtUtil.generateToken(user.getId(), user.getUsername()); // 校验通过，用id+username签发token返回
     }

@@ -63,11 +63,6 @@ public class JwtUtil {
                 .build()    // 生成可用的parser
                 .parseSignedClaims(token)   // 生成带签名的token
                 .getPayload();  // 取回payload
-    }
+    } // 最后返回一个claims
 
 }
-/*
-*
-*
-*
-* */

@@ -1,0 +1,31 @@
+#HTTP测试用
+
+###注册
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "豹伯伯",
+  "password": "123456",
+  "nickname": "鲍bobo"
+}
+
+###登录
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "豹伯伯",
+  "password": "123456"
+}
+
+
+### 1. 不带 token —— 应 401/403
+GET http://localhost:8080/api/user/me
+
+### 2. 带 token（Header 方式）—— 应 200，返回 id 和 bob
+GET http://localhost:8080/api/user/me
+Authorization: Bearer eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiI4IiwidXNlcm5hbWUiOiLosbnkvK_kvK8iLCJpYXQiOjE3OTY0NDEwNTQsImV4cCI6MTc5NjUyNzQ1NH0.lInhtYZwJQYpYP1czrlSnK8CZYWlmvB52f2gBiqTNCo27BrAYmMe2b6VH_aiewOC
+
+### 3. 带 token（query 方式，模拟 WebSocket）—— 也应 200
+GET http://localhost:8080/api/user/me?token=eyJhbGciOiJIUzM4NCJ9.eyJzdWIiOiI4IiwidXNlcm5hbWUiOiLosbnkvK_kvK8iLCJpYXQiOjE3OTY0NDEwNTQsImV4cCI6MTc5NjUyNzQ1NH0.lInhtYZwJQYpYP1czrlSnK8CZYWlmvB52f2gBiqTNCo27BrAYmMe2b6VH_aiewOC
