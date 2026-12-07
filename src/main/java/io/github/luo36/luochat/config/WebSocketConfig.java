@@ -29,7 +29,6 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     }
 
 
-    
     // 配置消息代理和与目的地前缀
     @Override
     public void configureMessageBroker(MessageBrokerRegistry registry) {

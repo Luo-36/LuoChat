@@ -1,6 +1,11 @@
 config	配置类
-dto	数据传递对象
-entity	连接数据库的实体
+dto	数据传递对象（用来传递数据的对象）
+entity	用来连接数据库的实体
 mapper 接口，通过MP获得CRUD方法
-service	业务函数
+service	业务函数	（被controller调用，处理，与数据库交互）
 test	测试用
+security	安全相关类
+exception	全局业务异常处理
+controller	控制层（接收前端请求，调用service的函数，返回结果给前端）
+mapper	数据库操作方法签名（通过MyBatis提供和数据库交互的方法）
+util	工具类

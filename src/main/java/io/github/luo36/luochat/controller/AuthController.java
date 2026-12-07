@@ -29,7 +29,9 @@ public class AuthController {
     // @RequestBody: 把前端发过来的请求体 JSON 反序列化成 RegisterRequest 对象
     public Map<String, Object> register(@RequestBody RegisterRequest req) {
         // 从http请求里拿到传入的数据
+        // 接收到前端请求后，调用业务函数
         User user = userService.register(req.getUsername(), req.getPassword(), req.getNickname());
+        // 等业务函数处理完，返回一个对象给前端
         return Map.of("id",user.getId(), "username", user.getUsername(), "nickname", user.getNickname());   // 把这三个键值对返回给前端
     }
 

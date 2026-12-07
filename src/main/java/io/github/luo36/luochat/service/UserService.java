@@ -15,11 +15,11 @@ import org.springframework.stereotype.Service;
 @Service
 public class UserService {
     // DI(依赖注入：让spring来创建对象)
+    // 创建这些对象
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private final UserMapper userMapper;
     private final JwtUtil jwtUtil;  // 用来签发校验token
     private final OnlineUserService onlineUserService;
-
 
     public UserService(UserMapper userMapper,
                        JwtUtil jwtUtil,
@@ -29,6 +29,7 @@ public class UserService {
         this.jwtUtil = jwtUtil;
         this.onlineUserService = onlineUserService;
     }
+
 
     // 注册函数
     public User register(String username, String password, String nickname) {

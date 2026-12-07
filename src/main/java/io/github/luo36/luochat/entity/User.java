@@ -1,5 +1,11 @@
+// 数据库users表实体，提供和数据库表交互的对象
 package io.github.luo36.luochat.entity;
 
+/*
+* @Data：通过lombok获得getter和setter
+* @TableName：用来连接表
+* @TableId：用来指定表的主键
+* */
 
 import com.baomidou.mybatisplus.annotation.IdType;
 import com.baomidou.mybatisplus.annotation.TableId;
