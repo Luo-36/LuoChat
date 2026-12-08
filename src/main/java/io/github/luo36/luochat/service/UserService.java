@@ -64,4 +64,20 @@ public class UserService {
         return token;
     }
 
+    
+
+    // 修改密码(未启用)
+    public void rePassword(String username, String oldPWD, String newPWD) {
+        User user = userMapper.selectOne(
+                new LambdaQueryWrapper<User>().eq(User::getUsername, username));    // 用户名查询确定要改密码的用户
+        // 拿到用户对象，比对旧密码
+        if(user==null || !passwordEncoder.matches(oldPWD, user.getPassword())) {
+            throw new BusinessException("用户不存在或旧密码错误");
+        }
+        user.setPassword(passwordEncoder.encode(newPWD));
+        userMapper.updateById(user);
+    }
+
+
+
 }

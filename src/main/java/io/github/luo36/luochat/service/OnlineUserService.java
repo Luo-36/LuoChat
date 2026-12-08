@@ -1,3 +1,4 @@
+// 用户在线状态业务函数
 package io.github.luo36.luochat.service;
 
 
@@ -22,11 +23,11 @@ public class OnlineUserService {
     // 对于全局在线状态
     public void markOnline(Long userId) {   // 登录成功时调用，标记为在线
         redis.opsForSet().add(GLOBAL, String.valueOf(userId));
-    }
+    }   // 把用户加入全局在线的集合里
 
     public void markOffline(Long userId) {  // 断线时调用
         String uid = String.valueOf(userId);
-        redis.opsForSet().remove(GLOBAL, uid);                            // 从全局在线集合移除
+        redis.opsForSet().remove(GLOBAL, uid);  // 从全局在线集合移除
         Set<String> rooms = redis.opsForSet().members(userRoomsKey(uid)); // 找到该用户进过的所有房间
         if (rooms != null) {    // 如果有房间存在
             for (String roomId : rooms) { // 遍历所有房间, 逐个把该用户的在线状态移除
@@ -48,8 +49,7 @@ public class OnlineUserService {
         redis.opsForSet().remove(roomKey(rid), uid);        // 房间在线集合 移除该用户
         redis.opsForSet().remove(userRoomsKey(uid), rid);   // 用户所在房间集合 移除该房间
     }
-
-
+    
     // 查询
     public boolean isOnline(Long userId) {
         return Boolean.TRUE.equals(redis.opsForSet().isMember(GLOBAL, String.valueOf(userId)));

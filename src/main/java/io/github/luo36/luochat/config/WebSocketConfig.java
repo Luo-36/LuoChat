@@ -34,8 +34,10 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     public void configureMessageBroker(MessageBrokerRegistry registry) {
         // topic：广播     queue：点对点私聊
         registry.enableSimpleBroker("/topic", "/queue");    // 开启简单消息代理，处理这两个前缀的目的地信息
-        registry.setApplicationDestinationPrefixes("/app"); // 应用目的地前缀，以/app开头路由到@MessageMapping控制
+        registry.setApplicationDestinationPrefixes("/app"); // 应用层目的地前缀，以/app开头路由到@MessageMapping控制
         registry.setUserDestinationPrefix("/user"); // 用户目的地前缀，用于点对点私聊
     }
+
+
 
 }

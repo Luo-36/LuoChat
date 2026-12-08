@@ -12,8 +12,13 @@ public class TestWsController {
     @MessageMapping("/hello")
     @SendTo("/topic/hello")
     public String hello(String msg) {
-        return "get" + msg;
+        return " get" + msg;
     }
+
+    // 回声测试
+    @MessageMapping("/echo")
+    @SendTo("/topic/echo")
+    public String echo(String msg) { return " echo " + msg; }
 
 }
 

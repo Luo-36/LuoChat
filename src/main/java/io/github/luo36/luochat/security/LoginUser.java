@@ -1,7 +1,6 @@
 // 当前登录用户对象
 package io.github.luo36.luochat.security;
 
-
 public class LoginUser {
 
     private final Long id;
@@ -19,4 +18,5 @@ public class LoginUser {
     public String getUsername() {
         return username;
     }
+
 }

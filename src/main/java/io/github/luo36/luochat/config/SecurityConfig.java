@@ -1,4 +1,4 @@
-// 安全配置类
+// 安全过滤链
 package io.github.luo36.luochat.config;
 
 import org.springframework.context.annotation.Bean;

@@ -21,9 +21,11 @@
             }
             ws.onmessage = e => {
                 log("[recv] " + e.data.replace(/\n/g, "\\n"));
+                // log("[recv] " + e.data);
+
                 if(e.data.startsWith("CONNECTED")) {
-                    ws.send("SUBSCRIBE\nid:sub-0\ndestination:/topic/hello\n\n\0");
-                    log("[sub] /topic/hello");
+                    ws.send("SUBSCRIBE\nid:sub-0\ndestination:/topic/echo\n\n\0");  //订阅了目的地：/topic/echo
+                    log("[sub] /topic/echo");
                 }
             };
             ws.onerror = e => log("[error]" + e);
@@ -32,7 +34,7 @@
 
         function send() {
             const  msg = document.getElementById('msg').value;
-            ws.send('SEND\ndestination:/app/hello\ncontent-type:text/plain\n\n' + msg + '\0');
+            ws.send('SEND\ndestination:/app/echo\ncontent-type:text/plain\n\n' + msg + '\0');
             log("[send]" + msg);
         }
 
