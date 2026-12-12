@@ -18,7 +18,6 @@ import java.util.Map;
 public class AuthController {
     // DI
     private final UserService userService;
-
     public AuthController(UserService userService) {
         this.userService = userService;
     }

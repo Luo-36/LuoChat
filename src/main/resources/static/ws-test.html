@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
     <meta charset="UTF-8">
     <title>ws test</title>
@@ -8,34 +8,71 @@
     <h3>STOMP over WebSocket test</h3>
     <button onclick="connect()">连接</button>
     <input id="msg" placeholder="Enter...">
+
     <button onclick="send()">send</button>
-    <pre id="log" style="background:#111;color:#0f0;padding:10px;height:300px;overflow:auto"></pre>
+
+    <button onclick="whoAmI()">查询当前身份</button>
+    <button onclick="profile()">查询当前profile</button>
+
+    <pre id="log" style="background:#111;color:#0f0;padding:10px;height:100vh;overflow:auto"></pre>
     <script>
         let ws;
         const log = s => document.getElementById("log").textContent += s + "\n";
+
         function connect() {
-            ws = new WebSocket("ws://localhost:8080/ws");
+            const token = prompt("输入token：") || "";
+            ws = new WebSocket("ws://localhost:8080/ws?token=" + encodeURIComponent(token));   //encodeURIComponent把token做URL编码
+
+            //连接时
             ws.onopen = () => {
                 log("[open] CONNECT");
                 ws.send("CONNECT\naccept-version:1.2\nhost:localhost\n\n\0");
             }
-            ws.onmessage = e => {
-                log("[recv] " + e.data.replace(/\n/g, "\\n"));
-                // log("[recv] " + e.data);
 
+            //收到消息时
+            ws.onmessage = e => {
+
+
+                // 如果刚刚连接，要先订阅
                 if(e.data.startsWith("CONNECTED")) {
-                    ws.send("SUBSCRIBE\nid:sub-0\ndestination:/topic/echo\n\n\0");  //订阅了目的地：/topic/echo
-                    log("[sub] /topic/echo");
+                    ws.send("SUBSCRIBE\nid:sub-0\ndestination:/topic/message\n\n\0");  //订阅了目的地：/topic/message
+                    log("[sub] /topic/message");
+                    ws.send("SUBSCRIBE\nid:sub-whoami\ndestination:/user/queue/whoami\n\n\0");  // 订阅身份查询
+                    log("[sub] /user/queue/whoami");
+                    ws.send("SUBSCRIBE\nid:sub-profile\ndestination:/user/queue/profile\n\n\0");  // 订阅profile
+                    log("[sub] /user/queue/profile");
                 }
+                // 连接好了就接收消息，过滤掉用STOMP帧的其他信息
+                else if(e.data.startsWith("MESSAGE")) {
+                    const raw = e.data;
+                    const bodyStart = raw.indexOf("\n\n") + 2;
+                    const body = raw.slice(bodyStart, raw.lastIndexOf("\0"));   // 去掉结尾\0
+                    log("[recv] " + body);
+                }
+
             };
+
+            //报错和关闭时
             ws.onerror = e => log("[error]" + e);
             ws.onclose = () => log("[close]");
         }
 
         function send() {
             const  msg = document.getElementById('msg').value;
-            ws.send('SEND\ndestination:/app/echo\ncontent-type:text/plain\n\n' + msg + '\0');
-            log("[send]" + msg);
+            ws.send('SEND\ndestination:/app/message\ncontent-type:text/plain\n\n' + msg + '\0');
+            // log("[send]" + msg);
+        }
+
+
+        function whoAmI() {
+            // 向 /app/whoami 发送请求
+            ws.send("SEND\ndestination:/app/whoami\n\n\0");
+            // log("[send] /app/whoami");
+        }
+
+        function profile() {
+            const msg = document.getElementById('msg').value;
+            ws.send("SEND\ndestination:/app/profile\n\n" + msg + "\0")
         }
 
     </script>

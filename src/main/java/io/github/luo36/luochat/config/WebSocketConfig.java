@@ -1,6 +1,7 @@
 // WS配置类
 package io.github.luo36.luochat.config;
 
+import io.github.luo36.luochat.security.JwtHandshakeInterceptor;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.messaging.simp.config.MessageBrokerRegistry;
 import org.springframework.web.socket.config.annotation.EnableWebSocketMessageBroker;
@@ -14,6 +15,12 @@ import org.springframework.web.socket.config.annotation.WebSocketMessageBrokerCo
 @EnableWebSocketMessageBroker   // 开启STOMP消息代理（WebSocket+订阅发布），让 `@MessageMapping`、`@SendTo` 这类 WebSocket 控制器注解生效
 public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
 
+    private final JwtHandshakeInterceptor jwtHandshakeInterceptor;
+
+    public WebSocketConfig(JwtHandshakeInterceptor jwtHandshakeInterceptor) {
+        this.jwtHandshakeInterceptor = jwtHandshakeInterceptor;
+    }
+
     /*
     * WebSocket 是基于 HTTP 升级而来的：
     * 1. 前端先发一个 HTTP 请求到 `/ws`，请求头带 `Upgrade: websocket`
@@ -25,6 +32,7 @@ public class WebSocketConfig implements WebSocketMessageBrokerConfigurer {
     @Override
     public void registerStompEndpoints(StompEndpointRegistry registry) {
         registry.addEndpoint("/ws")
+                .addInterceptors(jwtHandshakeInterceptor)   // 握手拦截器挂到ws
                 .setAllowedOriginPatterns("*"); //允许跨域握手
     }
 
