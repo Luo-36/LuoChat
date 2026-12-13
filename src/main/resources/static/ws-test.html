@@ -31,8 +31,6 @@
 
             //收到消息时
             ws.onmessage = e => {
-
-
                 // 如果刚刚连接，要先订阅
                 if(e.data.startsWith("CONNECTED")) {
                     ws.send("SUBSCRIBE\nid:sub-0\ndestination:/topic/message\n\n\0");  //订阅了目的地：/topic/message
@@ -49,9 +47,7 @@
                     const body = raw.slice(bodyStart, raw.lastIndexOf("\0"));   // 去掉结尾\0
                     log("[recv] " + body);
                 }
-
             };
-
             //报错和关闭时
             ws.onerror = e => log("[error]" + e);
             ws.onclose = () => log("[close]");
@@ -62,7 +58,6 @@
             ws.send('SEND\ndestination:/app/message\ncontent-type:text/plain\n\n' + msg + '\0');
             // log("[send]" + msg);
         }
-
 
         function whoAmI() {
             // 向 /app/whoami 发送请求
