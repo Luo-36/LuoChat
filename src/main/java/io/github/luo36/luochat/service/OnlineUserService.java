@@ -10,7 +10,7 @@ import java.util.Set;
 @Service
 public class OnlineUserService {
 
-    // ===== 在线状态 key 统一在这里生成，写入/读取/删除都用同一来源，避免手写字符串对不上 =====
+    // 在线状态 key 统一在这里生成，写入/读取/删除都用同一来源，避免手写字符串对不上
     private static final String GLOBAL = "online:users";                              // 全局在线用户集合
     private String roomKey(Object roomId) { return "online:room:" + roomId; }         // 某房间在线用户集合
     private String userRoomsKey(Object userId) { return "online:user:rooms:" + userId; } // 某用户所在房间集合

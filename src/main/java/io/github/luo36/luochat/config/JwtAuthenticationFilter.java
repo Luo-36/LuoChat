@@ -1,4 +1,4 @@
-// Jwt过滤器
+// Jwt认证过滤器（校验JWT，创建Authentication，放入SecurityContext）
 package io.github.luo36.luochat.config;
 
 import io.github.luo36.luochat.security.LoginUser;
@@ -34,15 +34,17 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter { // OncePerRe
 
         String token = resolveToken(request);   // 处理的请求后获取Token
 
-        // 有token，且没认证过才解析
+        // 有token，且没认证过才解析（在Context里找有没有已有的认证）
         if(token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
             try {
+                // 解析JWT
                 Claims claims = jwtUtil.parse(token);
                 Long userId = Long.valueOf(claims.getSubject());    // get userId
                 String username = claims.get("username", String.class); // get custom field
 
                 LoginUser loginUser = new LoginUser(userId, username);  // 把当前用户打包为一个对象
 
+                // 生成Authentication,放入SecurityContext
                 UsernamePasswordAuthenticationToken authentication = new UsernamePasswordAuthenticationToken(
                         loginUser,  // 当前用户对象
                         null,   // JWT不用密码

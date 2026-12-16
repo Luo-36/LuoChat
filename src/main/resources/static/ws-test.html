@@ -20,6 +20,7 @@
         const log = s => document.getElementById("log").textContent += s + "\n";
 
         function connect() {
+            // 接收输入的token，拼成URL，发GET请求
             const token = prompt("输入token：") || "";
             ws = new WebSocket("ws://localhost:8080/ws?token=" + encodeURIComponent(token));   //encodeURIComponent把token做URL编码
 

@@ -19,15 +19,13 @@ public class UserService {
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
     private final UserMapper userMapper;
     private final JwtUtil jwtUtil;  // 用来签发校验token
-    private final OnlineUserService onlineUserService;
+
 
     public UserService(UserMapper userMapper,
-                       JwtUtil jwtUtil,
-                       OnlineUserService onlineUserService
+                       JwtUtil jwtUtil
     ) {
         this.userMapper = userMapper;
         this.jwtUtil = jwtUtil;
-        this.onlineUserService = onlineUserService;
     }
 
 
@@ -60,7 +58,6 @@ public class UserService {
             throw new BusinessException("用户名或密码错误");
         }
         String token = jwtUtil.generateToken(user.getId(), user.getUsername()); // 校验通过，用id+username签发token返回
-        onlineUserService.markOnline(user.getId());
         return token;
     }
 

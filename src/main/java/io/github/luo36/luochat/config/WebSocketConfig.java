@@ -1,4 +1,4 @@
-// WS配置类
+// WS配置类（配置握手端点和消息订阅）
 package io.github.luo36.luochat.config;
 
 import io.github.luo36.luochat.security.JwtHandshakeInterceptor;

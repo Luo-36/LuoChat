@@ -1,3 +1,4 @@
+// JWT握手拦截器（检查器）
 package io.github.luo36.luochat.security;
 
 
@@ -15,8 +16,8 @@ import java.util.Map;
 
 @Component
 public class JwtHandshakeInterceptor implements HandshakeInterceptor {
-    private final JwtUtil jwtUtil;
 
+    private final JwtUtil jwtUtil;
     public JwtHandshakeInterceptor(JwtUtil jwtUtil) {
         this.jwtUtil = jwtUtil;
     }
@@ -28,6 +29,7 @@ public class JwtHandshakeInterceptor implements HandshakeInterceptor {
                                    ServerHttpResponse response,
                                    WebSocketHandler wsHandler,
                                    Map<String, Object> attributes) {
+
         // 1.从URL里取Token
         String token = null;
         if (request instanceof ServletServerHttpRequest servletReq) {
